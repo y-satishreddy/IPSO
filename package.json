@@ -2,6 +2,7 @@
   "name": "ipso",
   "private": true,
   "version": "1.0.0",
+  "description": "Official web application for the Innovative Pharmaceutical Services Organisation (IPSO) — built with React 19, Vite, Tailwind CSS v4, and Framer Motion using a hybrid static/API-fallback architecture.",
   "type": "module",
   "scripts": {
     "dev": "vite",

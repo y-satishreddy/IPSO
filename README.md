@@ -1,6 +1,8 @@
 # IPSO — Innovative Pharmaceutical Services Organisation Website
 
-A responsive, React + JSX web application for the **Innovative Pharmaceutical Services Organisation (IPSO)** — the institutional voice of India’s Contract Research, Development and Manufacturing (CRDMO) industry.
+> **Official institutional web platform for IPSO**, representing India’s Contract Research, Development and Manufacturing (CRDMO) industry — uniting 11 founding CRDMO leaders to advance policy reform, regulatory clarity, ecosystem collaboration, and industry-ready talent toward a USD 22–25 billion sector by 2035.
+
+Built with **React 19 (JSX)**, **Vite 8**, **Tailwind CSS v4**, and **Framer Motion**, this application combines high-speed static navigation and content sections with resilient API-driven modules (`useApiData` with per-field normalization and instant fallback), interactive `<canvas>` grid hover effects, accessible forms, and subpath-ready GitHub Pages deployment.
 
 - **Repository:** [github.com/y-satishreddy/IPSO](https://github.com/y-satishreddy/IPSO)
 - **Static Deployment Workflow:** [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml) (publishes to `https://y-satishreddy.github.io/IPSO/` once GitHub Pages source is set to **GitHub Actions** in repository settings)

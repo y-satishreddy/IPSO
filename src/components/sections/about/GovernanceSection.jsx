@@ -1,4 +1,4 @@
-import { motion, useReducedMotion } from 'framer-motion';
+import { motion, useReducedMotion } from "framer-motion";
 
 const govRowsVariants = {
   hidden: {},
@@ -31,7 +31,7 @@ export function GovernanceSection() {
         <motion.div
           initial={shouldReduceMotion ? false : { opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.3, margin: '-60px 0px' }}
+          viewport={{ once: true, amount: 0.3, margin: "-60px 0px" }}
           transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
           className="lg:col-span-7 space-y-4"
         >
@@ -40,16 +40,18 @@ export function GovernanceSection() {
           </h2>
           <div className="space-y-4 text-sm sm:text-base text-neutral-700 leading-relaxed font-technical">
             <p>
-              IPSO is registered under the Telangana Societies Registration Act, 2001 (Reg. No. 1138
-              of 2025) and operates under its Memorandum of Association and Bye-Laws. It is governed
-              by an Executive Committee drawn from its Core Members, which sets the association’s
-              direction, approves its budget, policy positions and admission of new members, and
-              meets regularly.
+              IPSO is registered under the Telangana Societies Registration Act,
+              2001 (Reg. No. 1138 of 2025) and operates under its Memorandum of
+              Association and Bye-Laws. It is governed by an Executive Committee
+              drawn from its Core Members, which sets the association’s
+              direction, approves its budget, policy positions and admission of
+              new members, and meets regularly.
             </p>
             <p>
-              IPSO’s governance policies — including a Code of Conduct, a Conflict of Interest Policy
-              and competition-law safeguards — protect its not-for-profit, public-interest
-              character and ensure neutrality among members.
+              IPSO’s governance policies - including a Code of Conduct, a
+              Conflict of Interest Policy and competition-law safeguards -
+              protect its not-for-profit, public-interest character and ensure
+              neutrality among members.
             </p>
           </div>
         </motion.div>
@@ -57,7 +59,7 @@ export function GovernanceSection() {
         <motion.div
           initial={shouldReduceMotion ? false : { opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.3, margin: '-60px 0px' }}
+          viewport={{ once: true, amount: 0.3, margin: "-60px 0px" }}
           transition={{ duration: 0.6, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
           className="lg:col-span-5 p-6 rounded-2xl bg-[#FAFAFA] border border-black/[0.08]"
         >
@@ -66,34 +68,54 @@ export function GovernanceSection() {
           </h3>
           <motion.dl
             variants={shouldReduceMotion ? undefined : govRowsVariants}
-            initial={shouldReduceMotion ? false : 'hidden'}
+            initial={shouldReduceMotion ? false : "hidden"}
             whileInView="visible"
-            viewport={{ once: true, amount: 0.3, margin: '-50px 0px' }}
+            viewport={{ once: true, amount: 0.3, margin: "-50px 0px" }}
             className="divide-y divide-black/[0.08]"
           >
-            <motion.div variants={shouldReduceMotion ? undefined : govRowVariants} className="py-3">
-              <dt className="text-xs text-neutral-500 font-technical">Executive Committee</dt>
+            <motion.div
+              variants={shouldReduceMotion ? undefined : govRowVariants}
+              className="py-3"
+            >
+              <dt className="text-xs text-neutral-500 font-technical">
+                Executive Committee
+              </dt>
               <dd className="text-sm font-semibold text-neutral-900 font-sans mt-0.5">
                 One representative from each Core Member
               </dd>
             </motion.div>
 
-            <motion.div variants={shouldReduceMotion ? undefined : govRowVariants} className="py-3">
-              <dt className="text-xs text-neutral-500 font-technical">Office-bearers</dt>
+            <motion.div
+              variants={shouldReduceMotion ? undefined : govRowVariants}
+              className="py-3"
+            >
+              <dt className="text-xs text-neutral-500 font-technical">
+                Office-bearers
+              </dt>
               <dd className="text-sm font-semibold text-neutral-900 font-sans mt-0.5">
                 Two Co-Presidents, Secretary, Treasurer
               </dd>
             </motion.div>
 
-            <motion.div variants={shouldReduceMotion ? undefined : govRowVariants} className="py-3">
-              <dt className="text-xs text-neutral-500 font-technical">Committees</dt>
+            <motion.div
+              variants={shouldReduceMotion ? undefined : govRowVariants}
+              className="py-3"
+            >
+              <dt className="text-xs text-neutral-500 font-technical">
+                Committees
+              </dt>
               <dd className="text-sm font-semibold text-neutral-900 font-sans mt-0.5">
                 Member-led committees and working groups
               </dd>
             </motion.div>
 
-            <motion.div variants={shouldReduceMotion ? undefined : govRowVariants} className="py-3">
-              <dt className="text-xs text-neutral-500 font-technical">Secretariat</dt>
+            <motion.div
+              variants={shouldReduceMotion ? undefined : govRowVariants}
+              className="py-3"
+            >
+              <dt className="text-xs text-neutral-500 font-technical">
+                Secretariat
+              </dt>
               <dd className="text-sm font-semibold text-neutral-900 font-sans mt-0.5">
                 Full-time, led by the Director
               </dd>

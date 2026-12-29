@@ -14,7 +14,7 @@ export const DEFAULT_LATEST_UPDATES_DATA = {
     {
       id: "news-report",
       date: "February 2025",
-      title: "BCG–IPSO report sets out a USD 22–25 billion opportunity",
+      title: "BCG-IPSO report sets out a USD 22-25 billion opportunity",
       summary:
         "“Unleashing the Tiger”, released at the launch, sets out the sector’s potential by 2035 and the conditions needed to reach it.",
       link: "/insights#news-report",

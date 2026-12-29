@@ -7,7 +7,7 @@ export const DEFAULT_HERO_BANNER_DATA = {
   subline:
     "IPSO was founded by India's leading CRDMO companies. It works with Government, regulators and academia on policy reform, regulatory clarity and industry-ready talent.",
   introParagraph:
-    "India's CRDMO companies are trusted today with harder problems than they were a decade ago. IPSO was launched at BioAsia 2025 in Hyderabad to give that capability a collective voice, in a sector the BCG–IPSO report estimates could reach USD 25 billion by 2035.",
+    "India's CRDMO companies are trusted today with harder problems than they were a decade ago. IPSO was launched at BioAsia 2025 in Hyderabad to give that capability a collective voice, in a sector the BCG-IPSO report estimates could reach USD 25 billion by 2035.",
   buttons: {
     primary: "Explore Membership",
     primaryLink: "/membership",

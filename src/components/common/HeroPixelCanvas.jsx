@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react';
 
-const CELL_SIZE = 32; // Matches bg-grid-subtle background-size: 32px 32px
+const CELL_SIZE = 32; // Fixed 32px x 32px grid square size
 const ACTIVATION_RADIUS = 84; // Radius around cursor to sample candidate cells
 const SAFETY_MARGIN = 10; // Margin around text/interactive elements
 
@@ -21,7 +21,7 @@ export function HeroPixelCanvas() {
     const canvas = canvasRef.current;
     if (!canvas) return;
 
-    const section = canvas.parentElement;
+    const section = canvas.closest('section') || canvas.parentElement;
     if (!section) return;
 
     const ctx = canvas.getContext('2d', { alpha: true });
@@ -105,6 +105,10 @@ export function HeroPixelCanvas() {
     handleResize();
     window.addEventListener('resize', handleResize);
 
+    const resizeObserver =
+      typeof ResizeObserver !== 'undefined' ? new ResizeObserver(handleResize) : null;
+    resizeObserver?.observe(section);
+
     let lastPointerX = -1000;
     let lastPointerY = -1000;
 
@@ -135,7 +139,13 @@ export function HeroPixelCanvas() {
           const col = centerCol + dc;
           const row = centerRow + dr;
 
-          if (col < 0 || row < 0 || col * CELL_SIZE >= width || row * CELL_SIZE >= height) {
+          // Only activate complete 32x32 squares (never clipped sliver cells at edges)
+          if (
+            col < 0 ||
+            row < 0 ||
+            (col + 1) * CELL_SIZE > width ||
+            (row + 1) * CELL_SIZE > height
+          ) {
             continue;
           }
 
@@ -220,15 +230,18 @@ export function HeroPixelCanvas() {
       section.removeEventListener('pointermove', handlePointerMove);
       section.removeEventListener('mousemove', handlePointerMove);
       window.removeEventListener('resize', handleResize);
+      resizeObserver?.disconnect();
     };
   }, []);
 
   return (
-    <canvas
-      ref={canvasRef}
+    <div
       aria-hidden="true"
-      className="pointer-events-none absolute inset-0 z-0 block w-full h-full"
-    />
+      className="pointer-events-none absolute inset-0 z-0 overflow-hidden [mask-image:linear-gradient(to_bottom,transparent_0px,black_20px,black_calc(100%-32px),transparent_100%)]"
+    >
+      <div className="absolute inset-0 [background-size:32px_32px] [background-image:linear-gradient(to_right,rgba(0,0,0,0.038)_1px,transparent_1px),linear-gradient(to_bottom,rgba(0,0,0,0.038)_1px,transparent_1px)]" />
+      <canvas ref={canvasRef} className="relative block w-full h-full" />
+    </div>
   );
 }
 

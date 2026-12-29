@@ -26,7 +26,7 @@ export function PolicyEngagementSection() {
   return (
     <section
       id="policy"
-      className="py-14 sm:py-20 bg-[#F4F8F5] border-y border-[#1E5F2F]/15 scroll-mt-36"
+      className="py-14 sm:py-20 bg-[#F4F8F5] border-y border-[#1E5F2F]/15 scroll-mt-[68px] lg:scroll-mt-[72px]"
     >
       <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
         <motion.div

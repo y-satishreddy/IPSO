@@ -28,7 +28,7 @@ export function NewsUpdatesSection() {
   return (
     <section
       id="news"
-      className="py-14 sm:py-20 bg-white border-b border-black/[0.08] scroll-mt-36"
+      className="py-14 sm:py-20 bg-white border-b border-black/[0.08] scroll-mt-[68px] lg:scroll-mt-[72px]"
     >
       <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
         {isLoading || !updatesData ? (
@@ -58,7 +58,7 @@ export function NewsUpdatesSection() {
                     delay: Math.min(idx * 0.07, 0.21),
                     ease: [0.22, 1, 0.36, 1],
                   }}
-                  className="p-6 rounded-2xl bg-white border border-black/[0.08] hover:border-[#1E5F2F]/40 shadow-[0_1px_2px_rgba(0,0,0,0.03)] hover:shadow-[0_6px_20px_rgba(0,0,0,0.05)] transition-all duration-200 scroll-mt-36"
+                  className="p-6 rounded-2xl bg-white border border-black/[0.08] hover:border-[#1E5F2F]/40 shadow-[0_1px_2px_rgba(0,0,0,0.03)] hover:shadow-[0_6px_20px_rgba(0,0,0,0.05)] transition-all duration-200 scroll-mt-24"
                 >
                   <div className="text-xs font-semibold text-[#B83F0A] font-technical mb-1.5">
                     {item.date}

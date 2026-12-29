@@ -1,9 +1,9 @@
-import { useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
-import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
-import { ArrowRight } from 'lucide-react';
-import { useHeroBanner } from '../../hooks/useHeroBanner.js';
-import { HeroPixelCanvas } from '../common/HeroPixelCanvas.jsx';
+import { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { ArrowRight } from "lucide-react";
+import { useHeroBanner } from "../../hooks/useHeroBanner.js";
+import { HeroPixelCanvas } from "../common/HeroPixelCanvas.jsx";
 
 function HeroBannerSkeleton() {
   return (
@@ -44,7 +44,13 @@ export function HeroBanner() {
   const activeHeroStage = stages[safeIndex];
 
   useEffect(() => {
-    if (isLoading || !banner || isAutoplayPaused || shouldReduceMotion || stages.length <= 1) {
+    if (
+      isLoading ||
+      !banner ||
+      isAutoplayPaused ||
+      shouldReduceMotion ||
+      stages.length <= 1
+    ) {
       return;
     }
 
@@ -71,7 +77,7 @@ export function HeroBanner() {
 
   return (
     <section
-      className="relative py-14 sm:py-20 min-h-[calc(100dvh-68px)] lg:min-h-[calc(100dvh-72px)] flex flex-col justify-center overflow-hidden [background-size:32px_32px] [background-image:linear-gradient(to_right,rgba(0,0,0,0.035)_1px,transparent_1px),linear-gradient(to_bottom,rgba(0,0,0,0.035)_1px,transparent_1px)]"
+      className="relative py-14 sm:py-20 min-h-[calc(100dvh-68px)] lg:min-h-[calc(100dvh-72px)] flex flex-col justify-center overflow-hidden"
       onMouseEnter={() => setIsAutoplayPaused(true)}
       onMouseLeave={() => setIsAutoplayPaused(false)}
       onFocus={() => setIsAutoplayPaused(true)}
@@ -89,7 +95,11 @@ export function HeroBanner() {
               <motion.h1
                 initial={shouldReduceMotion ? false : { opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.4, delay: 0.05, ease: [0.22, 1, 0.36, 1] }}
+                transition={{
+                  duration: 0.4,
+                  delay: 0.05,
+                  ease: [0.22, 1, 0.36, 1],
+                }}
                 className="text-[28px] sm:text-[32px] lg:text-[34px] xl:text-[38px] font-semibold tracking-[-0.02em] text-neutral-900 leading-[1.2] [text-wrap:balance] font-sans"
               >
                 {banner.headline}
@@ -98,7 +108,11 @@ export function HeroBanner() {
               <motion.p
                 initial={shouldReduceMotion ? false : { opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.4, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
+                transition={{
+                  duration: 0.4,
+                  delay: 0.1,
+                  ease: [0.22, 1, 0.36, 1],
+                }}
                 className="mt-4 text-base sm:text-[17px] text-neutral-800 font-normal leading-[1.55] max-w-[46ch] font-sans"
               >
                 {banner.subline}
@@ -107,7 +121,11 @@ export function HeroBanner() {
               <motion.p
                 initial={shouldReduceMotion ? false : { opacity: 0, y: 8 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.4, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
+                transition={{
+                  duration: 0.4,
+                  delay: 0.15,
+                  ease: [0.22, 1, 0.36, 1],
+                }}
                 className="mt-6 text-sm sm:text-[15px] text-neutral-600 leading-[1.6] font-normal max-w-[48ch] font-technical"
               >
                 {banner.introParagraph}
@@ -116,7 +134,11 @@ export function HeroBanner() {
               <motion.div
                 initial={shouldReduceMotion ? false : { opacity: 0, y: 8 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.4, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
+                transition={{
+                  duration: 0.4,
+                  delay: 0.2,
+                  ease: [0.22, 1, 0.36, 1],
+                }}
                 className="mt-8 flex flex-col sm:flex-row items-stretch sm:items-center gap-3 w-full sm:w-auto"
               >
                 <Link
@@ -144,7 +166,11 @@ export function HeroBanner() {
             <motion.div
               initial={shouldReduceMotion ? false : { opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.45, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
+              transition={{
+                duration: 0.45,
+                delay: 0.12,
+                ease: [0.22, 1, 0.36, 1],
+              }}
               className="lg:col-span-7 w-full mt-2 sm:mt-0"
             >
               <div className="relative overflow-hidden rounded-2xl bg-neutral-950 border border-black/10 shadow-[0_12px_32px_rgba(0,0,0,0.10)] flex flex-col justify-end min-h-[380px] sm:aspect-[16/10] lg:aspect-auto lg:h-[460px] xl:h-[500px] 2xl:h-[540px]">
@@ -159,7 +185,7 @@ export function HeroBanner() {
                       animate={{ opacity: 1 }}
                       exit={shouldReduceMotion ? undefined : { opacity: 0 }}
                       transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-                      className="w-full h-full object-cover"
+                      className="w-full h-full object-cover object-top"
                     />
                   </AnimatePresence>
 
@@ -196,20 +222,25 @@ export function HeroBanner() {
                           onClick={() => handleStageSelect(idx)}
                           className={`relative min-h-[44px] sm:min-h-[40px] py-2 px-3 rounded-lg text-xs font-medium transition-colors duration-150 text-left sm:text-center overflow-hidden cursor-pointer border-0 shadow-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white ${
                             isActive
-                              ? 'bg-white hover:bg-white text-neutral-950'
-                              : 'text-neutral-300 hover:text-white bg-white/5 hover:bg-white/10'
+                              ? "bg-white hover:bg-white text-neutral-950"
+                              : "text-neutral-300 hover:text-white bg-white/5 hover:bg-white/10"
                           }`}
                         >
                           {isActive && !shouldReduceMotion && (
                             <div
                               className="absolute bottom-0 left-0 h-0.5"
-                              style={{ width: `${progress}%`, backgroundColor: stg.accentColor }}
+                              style={{
+                                width: `${progress}%`,
+                                backgroundColor: stg.accentColor,
+                              }}
                             />
                           )}
                           <span className="block tabular-nums">
                             <span
                               className={`${
-                                isActive ? 'text-neutral-500' : 'text-neutral-400'
+                                isActive
+                                  ? "text-neutral-500"
+                                  : "text-neutral-400"
                               } mr-1.5`}
                             >
                               {stg.num}

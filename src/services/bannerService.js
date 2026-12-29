@@ -1,7 +1,5 @@
 import { API_CONFIG } from '../config/apiConfig.js';
-import { FEATURE_FLAGS } from '../config/featureFlags.js';
 import { DEFAULT_HERO_BANNER_DATA } from '../data/bannerFallback.js';
-import { assetUrl } from '../utils/assetUrl.js';
 
 function normalizeStages(stages) {
   if (!Array.isArray(stages) || stages.length === 0) {
@@ -15,7 +13,7 @@ function normalizeStages(stages) {
       id: stage.id ?? fallback.id ?? `stage-${idx + 1}`,
       num: stage.num ?? String(idx + 1).padStart(2, '0'),
       title: stage.title ?? fallback.title,
-      image: assetUrl(stage.image ?? stage.imageUrl ?? fallback.image),
+      image: stage.image ?? stage.imageUrl ?? fallback.image,
       accentColor: stage.accentColor ?? fallback.accentColor,
       darkAccentColor: stage.darkAccentColor ?? fallback.darkAccentColor,
     };
@@ -38,11 +36,7 @@ function normalizeBannerPayload(payload) {
         source.buttons?.primaryLink || DEFAULT_HERO_BANNER_DATA.buttons.primaryLink,
       secondary: source.buttons?.secondary || DEFAULT_HERO_BANNER_DATA.buttons.secondary,
       secondaryLink:
-        !FEATURE_FLAGS.showFocusAreasPage &&
-        typeof source.buttons?.secondaryLink === 'string' &&
-        source.buttons.secondaryLink.startsWith('/focus-areas')
-          ? '/insights#policy'
-          : source.buttons?.secondaryLink || DEFAULT_HERO_BANNER_DATA.buttons.secondaryLink,
+        source.buttons?.secondaryLink || DEFAULT_HERO_BANNER_DATA.buttons.secondaryLink,
     },
     stages: normalizeStages(source.stages),
   };

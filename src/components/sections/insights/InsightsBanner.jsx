@@ -5,7 +5,7 @@ export function InsightsBanner() {
   const shouldReduceMotion = useReducedMotion();
 
   return (
-    <section className="relative py-12 sm:py-16 bg-[#FAFAFA] border-b border-black/[0.08] overflow-hidden [background-size:32px_32px] [background-image:linear-gradient(to_right,rgba(0,0,0,0.04)_1px,transparent_1px),linear-gradient(to_bottom,rgba(0,0,0,0.04)_1px,transparent_1px)]">
+    <section className="relative py-12 sm:py-16 bg-[#FAFAFA] border-b border-black/[0.08] overflow-hidden">
       <HeroPixelCanvas />
 
       <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 relative z-10">

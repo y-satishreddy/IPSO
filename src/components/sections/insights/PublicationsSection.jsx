@@ -48,7 +48,7 @@ export function PublicationsSection() {
   };
 
   return (
-    <section id="publications" className="bg-white py-14 sm:py-20 scroll-mt-36">
+    <section id="publications" className="bg-white py-14 sm:py-20 scroll-mt-[68px] lg:scroll-mt-[72px]">
       <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
         {isLoading || !publicationsData ? (
           <PublicationsSkeleton />

@@ -8,17 +8,30 @@ function deriveInitials(name = '') {
   return `${parts[0][0]}${parts[parts.length - 1][0]}`.toUpperCase();
 }
 
-function normalizePerson(person, isSecretariatDefault = false) {
+function normalizePerson(
+  person,
+  isSecretariatDefault = false,
+  groupLabels = DEFAULT_LEADERSHIP_DATA.groupLabels
+) {
   const name = person?.name || 'Member Representative';
+  const rawGroup =
+    person?.group || person?.category || person?.badge || person?.team || person?.department || '';
+  const isSecretariat =
+    typeof person?.isSecretariat === 'boolean'
+      ? person.isSecretariat
+      : rawGroup
+        ? /secretariat/i.test(rawGroup)
+        : isSecretariatDefault;
+
   return {
     name,
-    role: person?.role || (isSecretariatDefault ? 'Secretariat' : 'Executive Committee'),
+    role: person?.role || (isSecretariat ? groupLabels.secretariat : groupLabels.leadership),
     company: person?.company || '',
     initials: person?.initials || deriveInitials(name),
     email: person?.email || '',
     image: person?.image || person?.imageUrl || '',
-    isSecretariat:
-      typeof person?.isSecretariat === 'boolean' ? person.isSecretariat : isSecretariatDefault,
+    group: rawGroup || (isSecretariat ? groupLabels.secretariat : groupLabels.leadership),
+    isSecretariat,
   };
 }
 
@@ -28,12 +41,26 @@ function normalizeLeadershipPayload(payload) {
     return DEFAULT_LEADERSHIP_DATA;
   }
 
+  const groupLabels = {
+    leadership:
+      source.groupLabels?.leadership ||
+      source.leadershipLabel ||
+      DEFAULT_LEADERSHIP_DATA.groupLabels.leadership,
+    secretariat:
+      source.groupLabels?.secretariat ||
+      source.secretariatLabel ||
+      DEFAULT_LEADERSHIP_DATA.groupLabels.secretariat,
+  };
+
   // Supports either { people: [...] } or { leadership: [...], secretariat: [...] }
   if (Array.isArray(source.people) && source.people.length > 0) {
-    const normalized = source.people.map((p) => normalizePerson(p, Boolean(p.isSecretariat)));
+    const normalized = source.people.map((p) =>
+      normalizePerson(p, Boolean(p.isSecretariat), groupLabels)
+    );
     return {
       heading: source.heading || DEFAULT_LEADERSHIP_DATA.heading,
       subheading: source.subheading || DEFAULT_LEADERSHIP_DATA.subheading,
+      groupLabels,
       leadership: normalized.filter((p) => !p.isSecretariat),
       secretariat: normalized.filter((p) => p.isSecretariat),
     };
@@ -52,8 +79,9 @@ function normalizeLeadershipPayload(payload) {
   return {
     heading: source.heading || DEFAULT_LEADERSHIP_DATA.heading,
     subheading: source.subheading || DEFAULT_LEADERSHIP_DATA.subheading,
-    leadership: rawLeadership.map((p) => normalizePerson(p, false)),
-    secretariat: rawSecretariat.map((p) => normalizePerson(p, true)),
+    groupLabels,
+    leadership: rawLeadership.map((p) => normalizePerson(p, false, groupLabels)),
+    secretariat: rawSecretariat.map((p) => normalizePerson(p, true, groupLabels)),
   };
 }
 

@@ -4,7 +4,7 @@ export function OurStorySection() {
   const shouldReduceMotion = useReducedMotion();
 
   return (
-    <section id="our-story" className="py-14 sm:py-20 bg-[#164422] text-white scroll-mt-44 lg:scroll-mt-36">
+    <section id="our-story" className="py-14 sm:py-20 bg-[#164422] text-white scroll-mt-[68px] lg:scroll-mt-[72px]">
       <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-start">
         <motion.h2
           initial={shouldReduceMotion ? false : { opacity: 0, y: 24 }}

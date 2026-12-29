@@ -1,25 +1,24 @@
 import { Link } from 'react-router-dom';
 import { motion, useReducedMotion } from 'framer-motion';
 import { ArrowRight } from 'lucide-react';
-import { assetUrl } from '../../utils/assetUrl.js';
 
 const listVariants = {
   hidden: {},
   visible: {
     transition: {
-      staggerChildren: 0.06,
-      delayChildren: 0.12,
+      staggerChildren: 0.045,
+      delayChildren: 0.08,
     },
   },
 };
 
 const itemVariants = {
-  hidden: { opacity: 0, y: 20, scale: 0.95 },
+  hidden: { opacity: 0, y: 14, scale: 0.96 },
   visible: {
     opacity: 1,
     y: 0,
     scale: 1,
-    transition: { duration: 0.5, ease: [0.22, 1, 0.36, 1] },
+    transition: { duration: 0.35, ease: [0.22, 1, 0.36, 1] },
   },
 };
 
@@ -27,13 +26,13 @@ export function FoundingMembersStrip() {
   const shouldReduceMotion = useReducedMotion();
 
   return (
-    <section className="py-14 sm:py-20 bg-[#F4F8F5] border-y border-[#1E5F2F]/15">
-      <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 text-center">
+    <section className="px-5 sm:px-6 lg:px-8 py-14 sm:py-20 bg-[#F4F8F5] border-y border-[#1E5F2F]/15">
+      <div className="max-w-7xl mx-auto text-center">
         <motion.h2
-          initial={shouldReduceMotion ? false : { opacity: 0, y: 20 }}
+          initial={shouldReduceMotion ? false : { opacity: 0, y: 12 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.3, margin: '-60px 0px' }}
-          transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+          viewport={{ once: true, amount: 0.3 }}
+          transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
           className="text-xl sm:text-2xl font-semibold tracking-tight text-neutral-900 font-sans mb-6 sm:mb-7"
         >
           Founded by India’s leading CRDMO companies
@@ -43,7 +42,7 @@ export function FoundingMembersStrip() {
           variants={shouldReduceMotion ? undefined : listVariants}
           initial={shouldReduceMotion ? false : 'hidden'}
           whileInView="visible"
-          viewport={{ once: true, amount: 0.3, margin: '-60px 0px' }}
+          viewport={{ once: true, amount: 0.2 }}
           className="flex flex-wrap justify-center gap-3 sm:gap-3.5 mb-8 max-w-5xl mx-auto"
         >
           <motion.li variants={shouldReduceMotion ? undefined : itemVariants}>
@@ -53,7 +52,7 @@ export function FoundingMembersStrip() {
               className="h-12 sm:h-14 px-5 sm:px-6 rounded-full bg-white border border-[#1E5F2F]/15 hover:border-[#1E5F2F] hover:-translate-y-0.5 transition-all shadow-[0_1px_2px_rgba(0,0,0,0.04)] inline-flex items-center justify-center"
             >
               <img
-                src={assetUrl('/member-logos/anthem.png')}
+                src="/member-logos/anthem.png"
                 alt="Anthem Biosciences"
                 className="w-auto max-w-none object-contain h-6 sm:h-7"
               />
@@ -67,7 +66,7 @@ export function FoundingMembersStrip() {
               className="h-12 sm:h-14 px-5 sm:px-6 rounded-full bg-white border border-[#1E5F2F]/15 hover:border-[#1E5F2F] hover:-translate-y-0.5 transition-all shadow-[0_1px_2px_rgba(0,0,0,0.04)] inline-flex items-center justify-center"
             >
               <img
-                src={assetUrl('/member-logos/aragen.svg')}
+                src="/member-logos/aragen.svg"
                 alt="Aragen Life Sciences"
                 className="w-auto max-w-none object-contain h-6 sm:h-7"
               />
@@ -81,7 +80,7 @@ export function FoundingMembersStrip() {
               className="h-12 sm:h-14 px-5 sm:px-6 rounded-full bg-white border border-[#1E5F2F]/15 hover:border-[#1E5F2F] hover:-translate-y-0.5 transition-all shadow-[0_1px_2px_rgba(0,0,0,0.04)] inline-flex items-center justify-center"
             >
               <img
-                src={assetUrl('/member-logos/aurigene.png')}
+                src="/member-logos/aurigene.png"
                 alt="Aurigene Pharmaceutical Services"
                 className="w-auto max-w-none object-contain h-6 sm:h-7"
               />
@@ -95,7 +94,7 @@ export function FoundingMembersStrip() {
               className="h-12 sm:h-14 px-5 sm:px-6 rounded-full bg-white border border-[#1E5F2F]/15 hover:border-[#1E5F2F] hover:-translate-y-0.5 transition-all shadow-[0_1px_2px_rgba(0,0,0,0.04)] inline-flex items-center justify-center"
             >
               <img
-                src={assetUrl('/member-logos/jubilant.png')}
+                src="/member-logos/jubilant.png"
                 alt="Jubilant Biosys"
                 className="w-auto max-w-none object-contain h-6 sm:h-7"
               />
@@ -109,7 +108,7 @@ export function FoundingMembersStrip() {
               className="h-12 sm:h-14 px-5 sm:px-6 rounded-full bg-white border border-[#1E5F2F]/15 hover:border-[#1E5F2F] hover:-translate-y-0.5 transition-all shadow-[0_1px_2px_rgba(0,0,0,0.04)] inline-flex items-center justify-center"
             >
               <img
-                src={assetUrl('/member-logos/laxai.png')}
+                src="/member-logos/laxai.png"
                 alt="Laxai Life Sciences"
                 className="w-auto max-w-none object-contain h-6 sm:h-7"
               />
@@ -123,7 +122,7 @@ export function FoundingMembersStrip() {
               className="h-12 sm:h-14 px-5 sm:px-6 rounded-full bg-white border border-[#1E5F2F]/15 hover:border-[#1E5F2F] hover:-translate-y-0.5 transition-all shadow-[0_1px_2px_rgba(0,0,0,0.04)] inline-flex items-center justify-center"
             >
               <img
-                src={assetUrl('/member-logos/neuland.svg')}
+                src="/member-logos/neuland.svg"
                 alt="Neuland Laboratories"
                 className="w-auto max-w-none object-contain h-6 sm:h-7"
               />
@@ -137,7 +136,7 @@ export function FoundingMembersStrip() {
               className="h-12 sm:h-14 px-5 sm:px-6 rounded-full bg-white border border-[#1E5F2F]/15 hover:border-[#1E5F2F] hover:-translate-y-0.5 transition-all shadow-[0_1px_2px_rgba(0,0,0,0.04)] inline-flex items-center justify-center"
             >
               <img
-                src={assetUrl('/member-logos/o2h.svg')}
+                src="/member-logos/o2h.svg"
                 alt="o2h discovery"
                 className="w-auto max-w-none object-contain h-6 sm:h-7"
               />
@@ -151,7 +150,7 @@ export function FoundingMembersStrip() {
               className="h-12 sm:h-14 px-5 sm:px-6 rounded-full bg-white border border-[#1E5F2F]/15 hover:border-[#1E5F2F] hover:-translate-y-0.5 transition-all shadow-[0_1px_2px_rgba(0,0,0,0.04)] inline-flex items-center justify-center"
             >
               <img
-                src={assetUrl('/member-logos/piramal.svg')}
+                src="/member-logos/piramal.svg"
                 alt="Piramal Pharma Solutions"
                 className="w-auto max-w-none object-contain h-6 sm:h-7"
               />
@@ -165,7 +164,7 @@ export function FoundingMembersStrip() {
               className="h-12 sm:h-14 px-5 sm:px-6 rounded-full bg-white border border-[#1E5F2F]/15 hover:border-[#1E5F2F] hover:-translate-y-0.5 transition-all shadow-[0_1px_2px_rgba(0,0,0,0.04)] inline-flex items-center justify-center"
             >
               <img
-                src={assetUrl('/member-logos/sai.png')}
+                src="/member-logos/sai.png"
                 alt="Sai Life Sciences"
                 className="w-auto max-w-none object-contain h-[18px] sm:h-[21px]"
               />
@@ -179,7 +178,7 @@ export function FoundingMembersStrip() {
               className="h-12 sm:h-14 px-5 sm:px-6 rounded-full bg-white border border-[#1E5F2F]/15 hover:border-[#1E5F2F] hover:-translate-y-0.5 transition-all shadow-[0_1px_2px_rgba(0,0,0,0.04)] inline-flex items-center justify-center"
             >
               <img
-                src={assetUrl('/member-logos/syngene.svg')}
+                src="/member-logos/syngene.svg"
                 alt="Syngene International"
                 className="w-auto max-w-none object-contain h-6 sm:h-7"
               />
@@ -193,7 +192,7 @@ export function FoundingMembersStrip() {
               className="h-12 sm:h-14 px-5 sm:px-6 rounded-full bg-white border border-[#1E5F2F]/15 hover:border-[#1E5F2F] hover:-translate-y-0.5 transition-all shadow-[0_1px_2px_rgba(0,0,0,0.04)] inline-flex items-center justify-center"
             >
               <img
-                src={assetUrl('/member-logos/tcg.png')}
+                src="/member-logos/tcg.png"
                 alt="TCG Lifesciences"
                 className="w-auto max-w-none object-contain h-6 sm:h-7"
               />

@@ -49,7 +49,7 @@ export function EcosystemSection() {
   const shouldReduceMotion = useReducedMotion();
 
   return (
-    <section id="ecosystem" className="py-14 sm:py-20 bg-[#FDF5F0] scroll-mt-44 lg:scroll-mt-36">
+    <section id="ecosystem" className="py-14 sm:py-20 bg-[#FDF5F0] scroll-mt-[68px] lg:scroll-mt-[72px]">
       <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
         {isLoading || !ecosystemData ? (
           <EcosystemSkeleton />

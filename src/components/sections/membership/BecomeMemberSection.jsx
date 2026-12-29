@@ -59,7 +59,7 @@ export function BecomeMemberSection() {
   return (
     <section
       id="join"
-      className="py-14 sm:py-20 bg-[#FDF5F0] border-y border-[#FBC8B4]/60 scroll-mt-36"
+      className="py-14 sm:py-20 bg-[#FDF5F0] border-y border-[#FBC8B4]/60 scroll-mt-[68px] lg:scroll-mt-[72px]"
     >
       <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
         <motion.h2

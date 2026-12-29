@@ -25,12 +25,5 @@ export const DEFAULT_CURRENT_INITIATIVES_DATA = {
       summary:
         "Working with the Department of Pharmaceuticals and other authorities on recognition of the CRDMO sector, easier import of research materials and faster environmental clearances.",
     },
-    {
-      id: "regulatory-frameworsk",
-      status: "In progress",
-      title: "CRDMO Regulatory Framework",
-      summary:
-        "A Working Group of regulatory leaders from member companies, chaired by IPSO Co-President Manni Kantipudi, is preparing a framework that defines the CRDMO sector and proposes practical regulatory reforms for submission to the Government of India.",
-    },
   ],
 };

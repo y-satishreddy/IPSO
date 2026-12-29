@@ -24,7 +24,7 @@ export function MembershipCategoriesSection() {
   const shouldReduceMotion = useReducedMotion();
 
   return (
-    <section id="categories" className="py-14 sm:py-20 bg-white scroll-mt-36">
+    <section id="categories" className="py-14 sm:py-20 bg-white scroll-mt-[68px] lg:scroll-mt-[72px]">
       <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
         <motion.h2
           initial={shouldReduceMotion ? false : { opacity: 0, y: 20 }}

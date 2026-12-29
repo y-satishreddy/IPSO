@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import { useLeadership } from '../../../hooks/useLeadership.js';
 
@@ -43,6 +44,86 @@ function LeadershipSkeleton() {
   );
 }
 
+function LeaderCard({ person, groupLabels, shouldReduceMotion }) {
+  const [imageFailed, setImageFailed] = useState(false);
+  const showImage = Boolean(person.image) && !imageFailed;
+  const badgeLabel =
+    person.group ||
+    (person.isSecretariat
+      ? groupLabels?.secretariat || 'Secretariat'
+      : groupLabels?.leadership || 'Executive Committee');
+
+  return (
+    <motion.div
+      variants={shouldReduceMotion ? undefined : personVariants}
+      className={`relative flex flex-col ${
+        person.isSecretariat
+          ? "lg:before:content-[''] lg:before:absolute lg:before:-left-2.5 lg:before:top-0 lg:before:bottom-0 lg:before:w-px lg:before:bg-black/10"
+          : ''
+      }`}
+    >
+      <div>
+        <span
+          className={`inline-block text-xs font-semibold px-2.5 py-0.5 rounded-full mb-2.5 font-technical ${
+            person.isSecretariat
+              ? 'bg-[#FDF5F0] text-[#B83F0A] border border-[#FBC8B4]/70'
+              : 'bg-[#EAF3EC] text-[#1E5F2F]'
+          }`}
+        >
+          {badgeLabel}
+        </span>
+      </div>
+
+      <div
+        className={`aspect-[4/5] rounded-xl mb-3 flex items-center justify-center overflow-hidden ${
+          person.isSecretariat
+            ? 'bg-gradient-to-br from-[#FDF5F0] to-[#FBC8B4]/35 text-[#B83F0A]'
+            : 'bg-gradient-to-br from-[#EAF3EC] to-[#D4E8D9] text-[#1E5F2F]'
+        }`}
+        aria-hidden={!showImage}
+      >
+        {showImage ? (
+          <img
+            src={person.image}
+            alt={person.name}
+            loading="lazy"
+            onError={() => setImageFailed(true)}
+            className="w-full h-full object-cover object-top"
+          />
+        ) : (
+          <span className="text-2xl sm:text-3xl font-bold font-sans tracking-tight">
+            {person.initials}
+          </span>
+        )}
+      </div>
+
+      <div className="space-y-0.5">
+        <div className="text-sm sm:text-base font-semibold text-neutral-900 font-sans">
+          {person.name}
+        </div>
+        <div
+          className={`text-xs sm:text-sm font-semibold font-technical ${
+            person.isSecretariat ? 'text-[#B83F0A]' : 'text-[#1E5F2F]'
+          }`}
+        >
+          {person.role}
+        </div>
+        <div className="text-xs sm:text-sm text-neutral-600 font-technical">
+          {person.company}
+        </div>
+        {person.email && (
+          <a
+            href={`mailto:${person.email}`}
+            className="inline-block text-xs sm:text-sm text-[#1E5F2F] hover:underline font-technical pt-0.5"
+          >
+            {person.email}
+          </a>
+        )}
+      </div>
+    </motion.div>
+  );
+}
+
 export function LeadershipSection() {
   const { leadershipData, isLoading } = useLeadership();
   const shouldReduceMotion = useReducedMotion();
@@ -57,7 +138,7 @@ export function LeadershipSection() {
   return (
     <section
       id="leadership"
-      className="py-14 sm:py-20 bg-[#F4F3EF] border-b border-black/[0.08] scroll-mt-44 lg:scroll-mt-36"
+      className="py-14 sm:py-20 bg-[#F4F3EF] border-b border-black/[0.08] scroll-mt-[68px] lg:scroll-mt-[72px]"
     >
       <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
         {isLoading || !leadershipData ? (
@@ -87,73 +168,12 @@ export function LeadershipSection() {
               className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4 sm:gap-5"
             >
               {allPeople.map((person) => (
-                <motion.div
+                <LeaderCard
                   key={`${person.name}-${person.role}`}
-                  variants={shouldReduceMotion ? undefined : personVariants}
-                  className={`relative flex flex-col ${
-                    person.isSecretariat
-                      ? "lg:before:content-[''] lg:before:absolute lg:before:-left-2.5 lg:before:top-0 lg:before:bottom-0 lg:before:w-px lg:before:bg-black/10"
-                      : ''
-                  }`}
-                >
-                  <div>
-                    <span
-                      className={`inline-block text-xs font-semibold px-2.5 py-0.5 rounded-full mb-2.5 font-technical ${
-                        person.isSecretariat
-                          ? 'bg-[#FDF5F0] text-[#B83F0A] border border-[#FBC8B4]/70'
-                          : 'bg-[#EAF3EC] text-[#1E5F2F]'
-                      }`}
-                    >
-                      {person.isSecretariat ? 'Secretariat' : 'Executive Committee'}
-                    </span>
-                  </div>
-
-                  <div
-                    className={`aspect-[4/5] rounded-xl mb-3 flex items-center justify-center overflow-hidden ${
-                      person.isSecretariat
-                        ? 'bg-gradient-to-br from-[#FDF5F0] to-[#FBC8B4]/35 text-[#B83F0A]'
-                        : 'bg-gradient-to-br from-[#EAF3EC] to-[#D4E8D9] text-[#1E5F2F]'
-                    }`}
-                    aria-hidden={!person.image}
-                  >
-                    {person.image ? (
-                      <img
-                        src={person.image}
-                        alt={person.name}
-                        loading="lazy"
-                        className="w-full h-full object-cover"
-                      />
-                    ) : (
-                      <span className="text-2xl sm:text-3xl font-bold font-sans tracking-tight">
-                        {person.initials}
-                      </span>
-                    )}
-                  </div>
-
-                  <div className="space-y-0.5">
-                    <div className="text-sm sm:text-base font-semibold text-neutral-900 font-sans">
-                      {person.name}
-                    </div>
-                    <div
-                      className={`text-xs sm:text-sm font-semibold font-technical ${
-                        person.isSecretariat ? 'text-[#B83F0A]' : 'text-[#1E5F2F]'
-                      }`}
-                    >
-                      {person.role}
-                    </div>
-                    <div className="text-xs sm:text-sm text-neutral-600 font-technical">
-                      {person.company}
-                    </div>
-                    {person.email && (
-                      <a
-                        href={`mailto:${person.email}`}
-                        className="inline-block text-xs sm:text-sm text-[#1E5F2F] hover:underline font-technical pt-0.5"
-                      >
-                        {person.email}
-                      </a>
-                    )}
-                  </div>
-                </motion.div>
+                  person={person}
+                  groupLabels={leadershipData.groupLabels}
+                  shouldReduceMotion={shouldReduceMotion}
+                />
               ))}
             </motion.div>
           </>

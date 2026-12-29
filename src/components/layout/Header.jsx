@@ -1,8 +1,8 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
-import { ArrowUpRight, Menu, X } from 'lucide-react';
-import { FEATURE_FLAGS } from '../../config/featureFlags.js';
+import { ArrowUpRight, ChevronDown, Menu, X } from 'lucide-react';
+import { PRIMARY_NAV_ITEMS } from '../../data/navigation.js';
 import { assetUrl } from '../../utils/assetUrl.js';
 import { IconSwap, IconSwapItem } from '../common/IconSwap.jsx';
 
@@ -50,14 +50,63 @@ const drawerItemVariants = {
   },
 };
 
+const dropdownMenuVariants = {
+  closed: {
+    opacity: 0,
+    y: 6,
+    scale: 0.98,
+    transition: { duration: 0.14, ease: [0.22, 1, 0.36, 1] },
+  },
+  open: {
+    opacity: 1,
+    y: 0,
+    scale: 1,
+    transition: { duration: 0.18, ease: [0.22, 1, 0.36, 1] },
+  },
+};
+
+const accordionVariants = {
+  closed: {
+    opacity: 0,
+    height: 0,
+    transition: { duration: 0.2, ease: [0.22, 1, 0.36, 1] },
+  },
+  open: {
+    opacity: 1,
+    height: 'auto',
+    transition: { duration: 0.24, ease: [0.22, 1, 0.36, 1] },
+  },
+};
+
 export function Header() {
-  const { pathname } = useLocation();
+  const { pathname, hash } = useLocation();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [openDropdownId, setOpenDropdownId] = useState(null);
+  const [expandedMobileId, setExpandedMobileId] = useState(null);
+  const desktopNavRef = useRef(null);
+  const closeTimerRef = useRef(null);
   const shouldReduceMotion = useReducedMotion();
+
+  const clearCloseTimer = () => {
+    if (closeTimerRef.current) {
+      window.clearTimeout(closeTimerRef.current);
+      closeTimerRef.current = null;
+    }
+  };
 
   useEffect(() => {
     setMobileMenuOpen(false);
-  }, [pathname]);
+    setOpenDropdownId(null);
+  }, [pathname, hash]);
+
+  useEffect(() => {
+    const activeParent = PRIMARY_NAV_ITEMS.find(
+      (item) => item.to === pathname && item.sections?.length
+    );
+    if (mobileMenuOpen) {
+      setExpandedMobileId(activeParent?.id ?? null);
+    }
+  }, [mobileMenuOpen, pathname]);
 
   useEffect(() => {
     const html = document.documentElement;
@@ -78,13 +127,69 @@ export function Header() {
   }, [mobileMenuOpen]);
 
   useEffect(() => {
-    if (!mobileMenuOpen) return;
     const handleKeyDown = (e) => {
-      if (e.key === 'Escape') setMobileMenuOpen(false);
+      if (e.key === 'Escape') {
+        setMobileMenuOpen(false);
+        setOpenDropdownId(null);
+      }
     };
+
+    const handlePointerDown = (e) => {
+      if (desktopNavRef.current && !desktopNavRef.current.contains(e.target)) {
+        setOpenDropdownId(null);
+      }
+    };
+
     window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [mobileMenuOpen]);
+    document.addEventListener('pointerdown', handlePointerDown);
+    return () => {
+      window.removeEventListener('keydown', handleKeyDown);
+      document.removeEventListener('pointerdown', handlePointerDown);
+      clearCloseTimer();
+    };
+  }, []);
+
+  const handleDesktopMouseEnter = (id) => {
+    clearCloseTimer();
+    setOpenDropdownId(id);
+  };
+
+  const handleDesktopMouseLeave = (id) => {
+    clearCloseTimer();
+    closeTimerRef.current = window.setTimeout(() => {
+      setOpenDropdownId((prev) => (prev === id ? null : prev));
+    }, 130);
+  };
+
+  const handleParentLinkClick = (targetPath) => {
+    clearCloseTimer();
+    setOpenDropdownId(null);
+    setMobileMenuOpen(false);
+
+    if (pathname === targetPath && !hash) {
+      window.scrollTo({
+        top: 0,
+        left: 0,
+        behavior: shouldReduceMotion ? 'auto' : 'smooth',
+      });
+    }
+  };
+
+  const handleSectionLinkClick = (targetPath, sectionId) => {
+    clearCloseTimer();
+    setOpenDropdownId(null);
+    setMobileMenuOpen(false);
+
+    if (pathname === targetPath && hash === `#${sectionId}`) {
+      const el = document.getElementById(sectionId);
+      if (el) {
+        el.scrollIntoView({
+          behavior: shouldReduceMotion ? 'auto' : 'smooth',
+          block: 'start',
+        });
+      }
+    }
+  };
 
   const navLinkClass = (path) =>
     `relative z-10 px-2.5 xl:px-3.5 py-2 text-xs xl:text-sm font-medium rounded-md transition-colors duration-150 flex items-center whitespace-nowrap ${
@@ -107,6 +212,7 @@ export function Header() {
         <div className="flex items-center shrink-0">
           <Link
             to="/"
+            onClick={() => handleParentLinkClick('/')}
             className="flex items-center py-1 transition-opacity hover:opacity-85 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1E5F2F] rounded-lg shrink-0"
             aria-label="IPSO Home"
           >
@@ -123,45 +229,119 @@ export function Header() {
           </Link>
         </div>
 
-        {/* Right: Static Navigation + Contact CTA */}
+        {/* Right: Primary Navigation + Contact CTA */}
         <div className="flex items-center gap-2 sm:gap-3 ml-auto">
           <nav
+            ref={desktopNavRef}
             className="hidden lg:flex items-center p-1 rounded-lg bg-white border border-black/10 shadow-[0_1px_2px_rgba(0,0,0,0.04)]"
             aria-label="Primary Navigation"
           >
             <ul className="flex items-center gap-0.5 xl:gap-1">
-              <li>
-                <Link to="/" className={navLinkClass('/')}>
-                  Home
-                </Link>
-              </li>
-              <li>
-                <Link to="/about" className={navLinkClass('/about')}>
-                  About IPSO
-                </Link>
-              </li>
-              <li>
-                <Link to="/membership" className={navLinkClass('/membership')}>
-                  Membership
-                </Link>
-              </li>
-              {FEATURE_FLAGS.showFocusAreasPage && (
-                <li>
-                  <Link to="/focus-areas" className={navLinkClass('/focus-areas')}>
-                    Focus Areas
-                  </Link>
-                </li>
-              )}
-              <li>
-                <Link to="/insights" className={navLinkClass('/insights')}>
-                  Insights &amp; Media
-                </Link>
-              </li>
-              <li>
-                <Link to="/events" className={navLinkClass('/events')}>
-                  Events
-                </Link>
-              </li>
+              {PRIMARY_NAV_ITEMS.map((item) => {
+                const isActive = pathname === item.to;
+                const hasSections = Boolean(item.sections?.length);
+                const isOpen = openDropdownId === item.id;
+
+                if (!hasSections) {
+                  return (
+                    <li key={item.id}>
+                      <Link
+                        to={item.to}
+                        onClick={() => handleParentLinkClick(item.to)}
+                        className={navLinkClass(item.to)}
+                      >
+                        {item.label}
+                      </Link>
+                    </li>
+                  );
+                }
+
+                return (
+                  <li
+                    key={item.id}
+                    className="relative"
+                    onMouseEnter={() => handleDesktopMouseEnter(item.id)}
+                    onMouseLeave={() => handleDesktopMouseLeave(item.id)}
+                  >
+                    <div
+                      className={`relative z-10 flex items-center rounded-md transition-colors duration-150 ${
+                        isActive
+                          ? 'bg-[#1E5F2F] text-white'
+                          : isOpen
+                            ? 'bg-neutral-100/80 text-neutral-900'
+                            : 'text-neutral-600 hover:text-neutral-900 hover:bg-neutral-100/80'
+                      }`}
+                    >
+                      <Link
+                        to={item.to}
+                        onClick={() => handleParentLinkClick(item.to)}
+                        className="pl-2.5 xl:pl-3.5 pr-1 py-2 text-xs xl:text-sm font-medium whitespace-nowrap rounded-l-md"
+                      >
+                        {item.label}
+                      </Link>
+                      <button
+                        type="button"
+                        aria-expanded={isOpen}
+                        aria-haspopup="true"
+                        aria-label={`Toggle ${item.label} sections`}
+                        onClick={() =>
+                          setOpenDropdownId((prev) => (prev === item.id ? null : item.id))
+                        }
+                        className={`min-h-0 h-auto pl-0.5 pr-2 xl:pr-2.5 py-2 bg-transparent border-0 shadow-none rounded-l-none rounded-r-md hover:bg-transparent ${
+                          isActive
+                            ? 'text-white/90 hover:text-white'
+                            : 'text-neutral-500 hover:text-neutral-900'
+                        }`}
+                      >
+                        <ChevronDown
+                          className={`w-3.5 h-3.5 transition-transform duration-200 ${
+                            isOpen ? 'rotate-180' : ''
+                          }`}
+                          strokeWidth={1.75}
+                          aria-hidden="true"
+                        />
+                      </button>
+                    </div>
+
+                    <AnimatePresence>
+                      {isOpen && (
+                        <motion.div
+                          variants={shouldReduceMotion ? undefined : dropdownMenuVariants}
+                          initial={shouldReduceMotion ? false : 'closed'}
+                          animate="open"
+                          exit={shouldReduceMotion ? undefined : 'closed'}
+                          className="absolute left-0 top-full pt-2 z-50"
+                        >
+                          <ul
+                            aria-label={`${item.label} sections`}
+                            className="w-60 rounded-xl bg-white border border-black/[0.08] shadow-[0_12px_32px_rgba(0,0,0,0.10)] p-1.5 space-y-0.5"
+                          >
+                            {item.sections.map((section) => {
+                              const isCurrentSection =
+                                pathname === item.to && hash === `#${section.id}`;
+                              return (
+                                <li key={section.id}>
+                                  <Link
+                                    to={`${item.to}#${section.id}`}
+                                    onClick={() => handleSectionLinkClick(item.to, section.id)}
+                                    className={`block px-3 py-2 rounded-lg text-xs xl:text-sm font-technical transition-colors ${
+                                      isCurrentSection
+                                        ? 'bg-[#EAF3EC] text-[#1E5F2F] font-medium'
+                                        : 'text-neutral-700 hover:bg-[#F4F8F5] hover:text-[#1E5F2F]'
+                                    }`}
+                                  >
+                                    {section.label}
+                                  </Link>
+                                </li>
+                              );
+                            })}
+                          </ul>
+                        </motion.div>
+                      )}
+                    </AnimatePresence>
+                  </li>
+                );
+              })}
             </ul>
           </nav>
 
@@ -197,7 +377,7 @@ export function Header() {
         </div>
       </div>
 
-      {/* Mobile Drawer — direct motion wrapper inside AnimatePresence so both open & close animate */}
+      {/* Mobile Drawer — Split row (tap label -> full page, tap chevron -> accordion sections) */}
       <AnimatePresence>
         {mobileMenuOpen && (
           <motion.div
@@ -239,38 +419,107 @@ export function Header() {
               </div>
 
               <ul className="py-4 space-y-1.5">
-                <motion.li variants={shouldReduceMotion ? undefined : drawerItemVariants}>
-                  <Link to="/" onClick={() => setMobileMenuOpen(false)} className={mobileLinkClass('/')}>
-                    <span>Home</span>
-                  </Link>
-                </motion.li>
-                <motion.li variants={shouldReduceMotion ? undefined : drawerItemVariants}>
-                  <Link to="/about" onClick={() => setMobileMenuOpen(false)} className={mobileLinkClass('/about')}>
-                    <span>About IPSO</span>
-                  </Link>
-                </motion.li>
-                <motion.li variants={shouldReduceMotion ? undefined : drawerItemVariants}>
-                  <Link to="/membership" onClick={() => setMobileMenuOpen(false)} className={mobileLinkClass('/membership')}>
-                    <span>Membership</span>
-                  </Link>
-                </motion.li>
-                {FEATURE_FLAGS.showFocusAreasPage && (
-                  <motion.li variants={shouldReduceMotion ? undefined : drawerItemVariants}>
-                    <Link to="/focus-areas" onClick={() => setMobileMenuOpen(false)} className={mobileLinkClass('/focus-areas')}>
-                      <span>Focus Areas</span>
-                    </Link>
-                  </motion.li>
-                )}
-                <motion.li variants={shouldReduceMotion ? undefined : drawerItemVariants}>
-                  <Link to="/insights" onClick={() => setMobileMenuOpen(false)} className={mobileLinkClass('/insights')}>
-                    <span>Insights &amp; Media</span>
-                  </Link>
-                </motion.li>
-                <motion.li variants={shouldReduceMotion ? undefined : drawerItemVariants}>
-                  <Link to="/events" onClick={() => setMobileMenuOpen(false)} className={mobileLinkClass('/events')}>
-                    <span>Events</span>
-                  </Link>
-                </motion.li>
+                {PRIMARY_NAV_ITEMS.map((item) => {
+                  const isActive = pathname === item.to;
+                  const hasSections = Boolean(item.sections?.length);
+                  const isExpanded = expandedMobileId === item.id;
+
+                  if (!hasSections) {
+                    return (
+                      <motion.li
+                        key={item.id}
+                        variants={shouldReduceMotion ? undefined : drawerItemVariants}
+                      >
+                        <Link
+                          to={item.to}
+                          onClick={() => handleParentLinkClick(item.to)}
+                          className={mobileLinkClass(item.to)}
+                        >
+                          <span>{item.label}</span>
+                        </Link>
+                      </motion.li>
+                    );
+                  }
+
+                  return (
+                    <motion.li
+                      key={item.id}
+                      variants={shouldReduceMotion ? undefined : drawerItemVariants}
+                    >
+                      <div
+                        className={`flex items-center rounded-lg transition-colors ${
+                          isActive
+                            ? 'bg-[#1E5F2F] text-white'
+                            : 'text-neutral-800 hover:bg-neutral-50'
+                        }`}
+                      >
+                        <Link
+                          to={item.to}
+                          onClick={() => handleParentLinkClick(item.to)}
+                          className={`flex-1 flex items-center min-h-[48px] pl-4 pr-2 py-3 text-base font-medium rounded-l-lg ${
+                            isActive ? 'text-white' : 'text-neutral-800 hover:text-[#1E5F2F]'
+                          }`}
+                        >
+                          <span>{item.label}</span>
+                        </Link>
+                        <button
+                          type="button"
+                          aria-expanded={isExpanded}
+                          aria-label={`${isExpanded ? 'Collapse' : 'Expand'} ${item.label} sections`}
+                          onClick={() =>
+                            setExpandedMobileId((prev) => (prev === item.id ? null : item.id))
+                          }
+                          className={`min-w-[44px] min-h-[44px] p-0 mr-1 bg-transparent border-0 shadow-none rounded-lg ${
+                            isActive
+                              ? 'text-white/90 hover:bg-white/10 hover:text-white'
+                              : 'text-neutral-500 hover:bg-neutral-100 hover:text-[#1E5F2F]'
+                          }`}
+                        >
+                          <ChevronDown
+                            className={`w-4 h-4 transition-transform duration-200 ${
+                              isExpanded ? 'rotate-180' : ''
+                            }`}
+                            strokeWidth={1.75}
+                            aria-hidden="true"
+                          />
+                        </button>
+                      </div>
+
+                      <AnimatePresence initial={false}>
+                        {isExpanded && (
+                          <motion.ul
+                            variants={shouldReduceMotion ? undefined : accordionVariants}
+                            initial={shouldReduceMotion ? false : 'closed'}
+                            animate="open"
+                            exit={shouldReduceMotion ? undefined : 'closed'}
+                            aria-label={`${item.label} sections`}
+                            className="overflow-hidden ml-4 pl-3 mt-1 border-l border-[#1E5F2F]/20 space-y-0.5"
+                          >
+                            {item.sections.map((section) => {
+                              const isCurrentSection =
+                                pathname === item.to && hash === `#${section.id}`;
+                              return (
+                                <li key={section.id}>
+                                  <Link
+                                    to={`${item.to}#${section.id}`}
+                                    onClick={() => handleSectionLinkClick(item.to, section.id)}
+                                    className={`block px-3 py-2 rounded-lg text-sm font-technical transition-colors ${
+                                      isCurrentSection
+                                        ? 'bg-[#EAF3EC] text-[#1E5F2F] font-medium'
+                                        : 'text-neutral-600 hover:bg-[#F4F8F5] hover:text-[#1E5F2F]'
+                                    }`}
+                                  >
+                                    {section.label}
+                                  </Link>
+                                </li>
+                              );
+                            })}
+                          </motion.ul>
+                        )}
+                      </AnimatePresence>
+                    </motion.li>
+                  );
+                })}
               </ul>
 
               <motion.div
@@ -279,7 +528,7 @@ export function Header() {
               >
                 <Link
                   to="/contact"
-                  onClick={() => setMobileMenuOpen(false)}
+                  onClick={() => handleParentLinkClick('/contact')}
                   className={`flex items-center justify-center gap-2 w-full h-12 rounded-lg text-sm font-medium transition-colors ${
                     pathname === '/contact'
                       ? 'bg-[#C94A0F] text-white'

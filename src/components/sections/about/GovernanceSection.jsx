@@ -25,7 +25,7 @@ export function GovernanceSection() {
   return (
     <section
       id="governance"
-      className="py-14 sm:py-20 bg-white border-b border-black/[0.08] scroll-mt-44 lg:scroll-mt-36"
+      className="py-14 sm:py-20 bg-white border-b border-black/[0.08] scroll-mt-[68px] lg:scroll-mt-[72px]"
     >
       <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-start">
         <motion.div

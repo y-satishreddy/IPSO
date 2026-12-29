@@ -21,7 +21,7 @@ export function FocusAreasListSection() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.25, margin: '-50px 0px' }}
             transition={rowTransition}
-            className="py-7 sm:py-8 grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-10 items-start scroll-mt-36"
+            className="py-7 sm:py-8 grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-10 items-start scroll-mt-24"
           >
             <div className="lg:col-span-3 space-y-2">
               <span className="inline-block text-xs font-semibold tracking-wider text-[#1E5F2F] font-technical">
@@ -69,7 +69,7 @@ export function FocusAreasListSection() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.25, margin: '-50px 0px' }}
             transition={rowTransition}
-            className="py-7 sm:py-8 grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-10 items-start scroll-mt-36"
+            className="py-7 sm:py-8 grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-10 items-start scroll-mt-24"
           >
             <div className="lg:col-span-3 space-y-2">
               <span className="inline-block text-xs font-semibold tracking-wider text-[#1E5F2F] font-technical">
@@ -117,7 +117,7 @@ export function FocusAreasListSection() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.25, margin: '-50px 0px' }}
             transition={rowTransition}
-            className="py-7 sm:py-8 grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-10 items-start scroll-mt-36"
+            className="py-7 sm:py-8 grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-10 items-start scroll-mt-24"
           >
             <div className="lg:col-span-3 space-y-2">
               <span className="inline-block text-xs font-semibold tracking-wider text-[#1E5F2F] font-technical">
@@ -164,7 +164,7 @@ export function FocusAreasListSection() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.25, margin: '-50px 0px' }}
             transition={rowTransition}
-            className="py-7 sm:py-8 grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-10 items-start scroll-mt-36"
+            className="py-7 sm:py-8 grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-10 items-start scroll-mt-24"
           >
             <div className="lg:col-span-3 space-y-2">
               <span className="inline-block text-xs font-semibold tracking-wider text-[#1E5F2F] font-technical">
@@ -212,7 +212,7 @@ export function FocusAreasListSection() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.25, margin: '-50px 0px' }}
             transition={rowTransition}
-            className="py-7 sm:py-8 grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-10 items-start scroll-mt-36"
+            className="py-7 sm:py-8 grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-10 items-start scroll-mt-24"
           >
             <div className="lg:col-span-3 space-y-2">
               <span className="inline-block text-xs font-semibold tracking-wider text-[#1E5F2F] font-technical">

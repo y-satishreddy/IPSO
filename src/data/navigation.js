@@ -54,5 +54,10 @@ export const PRIMARY_NAV_ITEMS = [
     id: 'events',
     label: 'Events',
     to: '/events',
+    sections: [
+      { id: 'all', label: 'All events', to: '/events' },
+      { id: 'upcoming', label: 'Upcoming', to: '/events?status=upcoming' },
+      { id: 'past', label: 'Past convenings', to: '/events?status=past' },
+    ],
   },
 ];

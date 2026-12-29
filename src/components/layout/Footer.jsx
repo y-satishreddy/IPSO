@@ -243,13 +243,22 @@ export function Footer() {
           <span>
             © 2026 IPSO - Innovative Pharmaceutical Services Organisation
           </span>
-          <div className="flex items-center gap-5">
+          <div className="flex flex-wrap items-center justify-center gap-5">
             <Link
               to="/about#governance"
               className="hover:text-white transition-colors"
             >
               Governance
             </Link>
+            <a
+              href="#privacy-policy"
+              onClick={(e) => e.preventDefault()}
+              aria-label="Privacy Policy (coming soon)"
+              title="Privacy Policy — coming soon"
+              className="hover:text-white transition-colors"
+            >
+              Privacy Policy
+            </a>
             <Link to="/contact" className="hover:text-white transition-colors">
               Contact Us
             </Link>

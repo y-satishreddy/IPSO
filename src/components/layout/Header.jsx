@@ -79,7 +79,7 @@ const accordionVariants = {
 };
 
 export function Header() {
-  const { pathname, hash } = useLocation();
+  const { pathname, search, hash } = useLocation();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [openDropdownId, setOpenDropdownId] = useState(null);
   const [expandedMobileId, setExpandedMobileId] = useState(null);
@@ -97,7 +97,7 @@ export function Header() {
   useEffect(() => {
     setMobileMenuOpen(false);
     setOpenDropdownId(null);
-  }, [pathname, hash]);
+  }, [pathname, search, hash]);
 
   useEffect(() => {
     const activeParent = PRIMARY_NAV_ITEMS.find(
@@ -166,7 +166,7 @@ export function Header() {
     setOpenDropdownId(null);
     setMobileMenuOpen(false);
 
-    if (pathname === targetPath && !hash) {
+    if (pathname === targetPath && !search && !hash) {
       window.scrollTo({
         top: 0,
         left: 0,
@@ -175,13 +175,24 @@ export function Header() {
     }
   };
 
-  const handleSectionLinkClick = (targetPath, sectionId) => {
+  const handleSectionLinkClick = (targetPath, section) => {
     clearCloseTimer();
     setOpenDropdownId(null);
     setMobileMenuOpen(false);
 
-    if (pathname === targetPath && hash === `#${sectionId}`) {
-      const el = document.getElementById(sectionId);
+    if (section.to) {
+      if (pathname === targetPath) {
+        window.scrollTo({
+          top: 0,
+          left: 0,
+          behavior: shouldReduceMotion ? 'auto' : 'smooth',
+        });
+      }
+      return;
+    }
+
+    if (pathname === targetPath && hash === `#${section.id}`) {
+      const el = document.getElementById(section.id);
       if (el) {
         el.scrollIntoView({
           behavior: shouldReduceMotion ? 'auto' : 'smooth',
@@ -310,20 +321,24 @@ export function Header() {
                           initial={shouldReduceMotion ? false : 'closed'}
                           animate="open"
                           exit={shouldReduceMotion ? undefined : 'closed'}
-                          className="absolute left-0 top-full pt-2 z-50"
+                          className={`absolute top-full pt-2 z-50 ${
+                            item.id === 'events' ? 'right-0' : 'left-0'
+                          }`}
                         >
                           <ul
                             aria-label={`${item.label} sections`}
                             className="w-60 rounded-xl bg-white border border-black/[0.08] shadow-[0_12px_32px_rgba(0,0,0,0.10)] p-1.5 space-y-0.5"
                           >
                             {item.sections.map((section) => {
-                              const isCurrentSection =
-                                pathname === item.to && hash === `#${section.id}`;
+                              const sectionTo = section.to || `${item.to}#${section.id}`;
+                              const isCurrentSection = section.to
+                                ? `${pathname}${search}` === section.to
+                                : pathname === item.to && hash === `#${section.id}`;
                               return (
                                 <li key={section.id}>
                                   <Link
-                                    to={`${item.to}#${section.id}`}
-                                    onClick={() => handleSectionLinkClick(item.to, section.id)}
+                                    to={sectionTo}
+                                    onClick={() => handleSectionLinkClick(item.to, section)}
                                     className={`block px-3 py-2 rounded-lg text-xs xl:text-sm font-technical transition-colors ${
                                       isCurrentSection
                                         ? 'bg-[#EAF3EC] text-[#1E5F2F] font-medium'
@@ -496,13 +511,15 @@ export function Header() {
                             className="overflow-hidden ml-4 pl-3 mt-1 border-l border-[#1E5F2F]/20 space-y-0.5"
                           >
                             {item.sections.map((section) => {
-                              const isCurrentSection =
-                                pathname === item.to && hash === `#${section.id}`;
+                              const sectionTo = section.to || `${item.to}#${section.id}`;
+                              const isCurrentSection = section.to
+                                ? `${pathname}${search}` === section.to
+                                : pathname === item.to && hash === `#${section.id}`;
                               return (
                                 <li key={section.id}>
                                   <Link
-                                    to={`${item.to}#${section.id}`}
-                                    onClick={() => handleSectionLinkClick(item.to, section.id)}
+                                    to={sectionTo}
+                                    onClick={() => handleSectionLinkClick(item.to, section)}
                                     className={`block px-3 py-2 rounded-lg text-sm font-technical transition-colors ${
                                       isCurrentSection
                                         ? 'bg-[#EAF3EC] text-[#1E5F2F] font-medium'

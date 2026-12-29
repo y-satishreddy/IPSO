@@ -1,10 +1,14 @@
-import { useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import { useEventsPage } from '../hooks/useEventsPage.js';
 import { EventsBanner } from '../components/sections/events/EventsBanner.jsx';
-import { EventsFilterStrip } from '../components/sections/events/EventsFilterStrip.jsx';
 import { FeaturedEventSection } from '../components/sections/events/FeaturedEventSection.jsx';
 import { ProgrammeScheduleSection } from '../components/sections/events/ProgrammeScheduleSection.jsx';
 import { EventsEnquiriesSection } from '../components/sections/events/EventsEnquiriesSection.jsx';
+
+const STATUS_FILTER_MAP = {
+  upcoming: 'Upcoming',
+  past: 'Past Convening',
+};
 
 function EventsPageSkeleton() {
   return (
@@ -50,11 +54,14 @@ function EventsPageSkeleton() {
 
 export function Events() {
   const { eventsData, isLoading } = useEventsPage();
-  const [activeFilter, setActiveFilter] = useState('All');
+  const [searchParams] = useSearchParams();
 
   if (isLoading || !eventsData) {
     return <EventsPageSkeleton />;
   }
+
+  const statusParam = searchParams.get('status');
+  const activeFilter = STATUS_FILTER_MAP[statusParam] ?? 'All';
 
   const { banner, featuredEvent, schedule, events, enquiries } = eventsData;
   const filteredEvents = events.filter((ev) => {
@@ -65,11 +72,6 @@ export function Events() {
   return (
     <>
       <EventsBanner banner={banner} />
-      <EventsFilterStrip
-        activeFilter={activeFilter}
-        onFilterChange={setActiveFilter}
-        visibleCount={filteredEvents.length}
-      />
       <FeaturedEventSection
         featuredEvent={featuredEvent}
         isVisible={activeFilter !== 'Past Convening'}

@@ -37,34 +37,6 @@ Built with **React 19 (JSX)**, **Vite 8**, **Tailwind CSS v4**, and **Framer Mot
 
 ---
 
-## Screenshots
-
-### Desktop Views (`1440x900`)
-
-| Home — Hero Banner & Pixel Grid | About IPSO — Banner, Capsules & Who We Are |
-| :---: | :---: |
-| ![Home Desktop Hero](docs/screenshots/home-desktop.png) | ![About Desktop](docs/screenshots/about-desktop.png) |
-
-| Membership — Categories & Capsules | Membership — Onboarding & Enquiry Form |
-| :---: | :---: |
-| ![Membership Desktop](docs/screenshots/membership-desktop.png) | ![Membership Form Desktop](docs/screenshots/membership-form-desktop.png) |
-
-| Insights & Media — Banner & Publications | Events — Filter Strip & Featured Convening |
-| :---: | :---: |
-| ![Insights Desktop](docs/screenshots/insights-desktop.png) | ![Events Desktop](docs/screenshots/events-desktop.png) |
-
-| Contact Us — Form & Office Cards |
-| :---: |
-| ![Contact Desktop](docs/screenshots/contact-desktop.png) |
-
-### Tablet (`768x1024`) & Mobile (`390x844`) Responsiveness
-
-| Tablet — Wrapped Capsules & Leadership Grid | Mobile — Home Hero & Drawer Navigation |
-| :---: | :---: |
-| ![About Tablet](docs/screenshots/about-tablet.png) | ![Home Mobile](docs/screenshots/home-mobile.png) |
-
----
-
 ## Key Concepts & Architecture Used
 
 ### 1. Layered MNC Folder Structure
@@ -117,7 +89,6 @@ The codebase separates presentation, routing, configuration, API networking, fal
 
 ```text
 ├── .github/workflows/deploy.yml   # GitHub Pages CI/CD build & deploy workflow
-├── docs/screenshots/              # Verified desktop, tablet & mobile captures
 ├── public/
 │   ├── 404.html                   # GitHub Pages SPA subroute fallback redirect
 │   ├── images/banner/             # Hero stage imagery

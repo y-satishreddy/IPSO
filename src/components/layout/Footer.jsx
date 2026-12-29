@@ -7,7 +7,7 @@ const SOCIAL_LINKS = [
   {
     id: "linkedin",
     label: "LinkedIn",
-    href: "",
+    href: "https://www.linkedin.com/company/innovative-pharmaceutical-services-organisation-ipso/home/",
     icon: (
       <svg
         viewBox="0 0 24 24"

@@ -1,0 +1,202 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  /* IPSO Brand Palette */
+  --color-ipso-orange: #F26522;
+  --color-ipso-orange-hover: #E8641E;
+  --color-ipso-orange-ink: #C94A0F;
+  --color-ipso-orange-deep: #B83F0A;
+  --color-ipso-orange-warm: #F08A4B;
+  --color-ipso-orange-supporting: #F58357;
+  --color-ipso-peach: #FBC8B4;
+  --color-ipso-peach-tint: #FDF5F0;
+  --color-ipso-warm: #FFF8F5;
+
+  --color-ipso-green: #1E5F2F;
+  --color-ipso-green-hover: #174A24;
+  --color-ipso-green-dark: #174A22;
+  --color-ipso-green-light: #267339;
+  --color-ipso-green-deep: #164422;
+  --color-ipso-green-floor: #143D1F;
+  --color-ipso-green-deepest: #0F3117;
+  --color-ipso-green-supporting: #72B164;
+  --color-ipso-green-mint: #9FCAA9;
+  --color-ipso-green-sage-border: #B9D2BF;
+  --color-ipso-green-sage: #CFE2D4;
+  --color-ipso-green-mist: #D4E8D9;
+  --color-ipso-green-pale: #E3EFE6;
+  --color-ipso-green-active: #EAF3EC;
+  --color-ipso-green-tint: #F4F8F5;
+
+  /* Surfaces & Neutrals */
+  --color-ipso-bg: #FAFAFA;
+  --color-ipso-surface: #FBFBFB;
+  --color-ipso-surface-card: #FFFFFF;
+  --color-ipso-surface-subtle: #F4F5F6;
+  --color-ipso-surface-stone: #F4F3EF;
+  --color-ipso-ink: #171717;
+  --color-ipso-ink-muted: #525252;
+  --color-ipso-ink-subtle: #737373;
+  --color-ipso-border: #E5E7EB;
+  --color-ipso-border-strong: #D1D5DB;
+  --color-ipso-dark: #0D1117;
+  --color-ipso-dark-card: #161B22;
+
+  /* Typography */
+  --font-sans: "Helvetica Neue", Helvetica, Arial, 'Inter', sans-serif;
+  --font-technical: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+
+  /* Motion */
+  --ease-amicro: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-brand: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    font-family: var(--font-technical);
+    background-color: var(--color-ipso-bg);
+    color: var(--color-ipso-ink);
+    font-size: 16px;
+    line-height: 1.6;
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* Global Responsive Typography (px) */
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-sans);
+    color: inherit;
+    text-wrap: balance;
+  }
+
+  h1 {
+    font-size: 30px;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    font-weight: 600;
+  }
+
+  h2 {
+    font-size: 24px;
+    line-height: 1.2;
+    letter-spacing: -0.015em;
+    font-weight: 600;
+  }
+
+  h3 {
+    font-size: 18px;
+    line-height: 1.35;
+    letter-spacing: -0.01em;
+    font-weight: 500;
+  }
+
+  h4 {
+    font-size: 16px;
+    line-height: 1.4;
+    font-weight: 500;
+  }
+
+  h5 {
+    font-size: 15px;
+    line-height: 1.45;
+    font-weight: 500;
+  }
+
+  h6 {
+    font-size: 14px;
+    line-height: 1.45;
+    font-weight: 500;
+  }
+
+  p {
+    font-family: var(--font-technical);
+    font-size: 15px;
+    line-height: 1.6;
+    font-weight: 400;
+  }
+
+  @media (min-width: 640px) {
+    h1 {
+      font-size: 38px;
+    }
+
+    h2 {
+      font-size: 30px;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    h1 {
+      font-size: 48px;
+      line-height: 1.1;
+    }
+
+    h2 {
+      font-size: 36px;
+    }
+
+    h3 {
+      font-size: 20px;
+    }
+
+    h4 {
+      font-size: 18px;
+    }
+
+    p {
+      font-size: 16px;
+    }
+  }
+
+  /* Global Button Defaults (px) */
+  button {
+    font-family: var(--font-technical);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.25;
+    background-color: var(--color-ipso-green);
+    color: #FFFFFF;
+    border: 1px solid transparent;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
+    cursor: pointer;
+    transition:
+      background-color 150ms var(--ease-amicro),
+      color 150ms var(--ease-amicro),
+      border-color 150ms var(--ease-amicro),
+      box-shadow 150ms ease,
+      transform 150ms ease;
+  }
+
+  button:hover:not(:disabled) {
+    background-color: var(--color-ipso-green-hover);
+  }
+
+  button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+
+  *:focus-visible {
+    outline: 2px solid var(--color-ipso-green);
+    outline-offset: 2px;
+  }
+
+  ::selection {
+    background-color: var(--color-ipso-peach);
+    color: var(--color-ipso-ink);
+  }
+}
